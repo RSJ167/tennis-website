@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rania | Ace the Game</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; /* Custom tennis ball cursor */
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        #custom-cursor {
+            width: 20px;
+            height: 20px;
+            background: #ccff00; /* Tennis ball neon yellow */
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            box-shadow: 0 0 20px #ccff00, 0 0 40px #ccff00;
+            transition: transform 0.1s ease;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background mesh */
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.8)),
+                radial-gradient(circle at 50% 50%, #1a3300 0%, #0a0a0a 70%);
+            z-index: 1;
+        }
+
+        /* Abstract Tennis Court Grid Animation */
+        .court-lines {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            border: 2px solid rgba(204, 255, 0, 0.05);
+            top: -50%;
+            left: -50%;
+            transform: perspective(500px) rotateX(60deg);
+            background-image: 
+                linear-gradient(to right, rgba(204, 255, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(204, 255, 0, 0.03) 1px, transparent 1px);
+            background-size: 80px 80px;
+            animation: courtMove 20s linear infinite;
+            z-index: 2;
+        }
+
+        @keyframes courtMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 80px; }
+        }
+
+        /* Hero Content */
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+        }
+
+        .glitch-title {
+            font-size: 7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            position: relative;
+            color: #fff;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .glitch-title span {
+            color: #ccff00;
+            text-shadow: 0 0 30px rgba(204, 255, 0, 0.6);
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: #a0a0a0;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out 0.5s forwards;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-section {
+            padding: 150px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 3;
+        }
+
+        .card-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .card-container.reveal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 span {
+            color: #ccff00;
+        }
+
+        .about-text p {
+            color: #b0b0b0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        /* Exotic CTA Button */
+        .btn-action {
+            display: inline-block;
+            padding: 15px 35px;
+            border: 2px solid #ccff00;
+            color: #ccff00;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-action:hover {
+            color: #0a0a0a;
+            box-shadow: 0 0 30px #ccff00;
+        }
+
+        .btn-action::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ccff00;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-action:hover::before {
+            left: 0;
+        }
+
+        /* Visual Interactive Element */
+        .tennis-ball-visual {
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .spinning-orb {
+            width: 150px;
+            height: 150px;
+            border: 3px dashed #ccff00;
+            border-radius: 50%;
+            animation: spin 10s linear infinite;
+            position: absolute;
+        }
+
+        .spinning-orb-inner {
+            width: 100px;
+            height: 100px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            animation: spinReverse 6s linear infinite;
+            position: absolute;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            100% { transform: rotate(-360deg); }
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .glitch-title { font-size: 4rem; }
+            .card-container { grid-template-columns: 1fr; padding: 30px; }
+            body { cursor: default; }
+            #custom-cursor { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="custom-cursor"></div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="court-lines"></div>
+        
+        <div class="hero-content">
+            <h1 class="glitch-title">I Am <span>Rania</span></h1>
+            <p class="subtitle">Serving Style • Loving Tennis</p>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="card-container" id="about-card">
+            <div class="about-text">
+                <h2>Serving Life <span>With Passion</span></h2>
+                <p>Hey there! Welcome to my digital court. I thrive on energy, speed, and precision—both in life and on the tennis court. For me, tennis isn't just a hobby; it's a lifestyle of intense focus, elegant movement, and continuous growth.</p>
+                <a href="mailto:your-email@example.com" class="btn-action">Get In Touch</a>
+            </div>
+            <div class="tennis-ball-visual">
+                <div class="spinning-orb"></div>
+                <div class="spinning-orb-inner"></div>
+                <h3 style="color: #ccff00; font-size: 1.5rem; letter-spacing: 3px; z-index: 5;">ACE</h3>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Custom Glowing Mouse Tracker
+        const cursor = document.getElementById('custom-cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Hover effect to enlarge cursor on links
+        const links = document.querySelectorAll('.btn-action');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+                cursor.style.background = 'transparent';
+                cursor.style.border = '2px solid #ccff00';
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                cursor.style.background = '#ccff00';
+                cursor.style.border = 'none';
+            });
+        });
+
+        // Scroll Reveal Animation for the profile card
+        const aboutCard = document.getElementById('about-card');
+        
+        window.addEventListener('scroll', () => {
+            const triggerBottom = window.innerHeight / 5 * 4;
+            const cardTop = aboutCard.getBoundingClientRect().top;
+
+            if(cardTop < triggerBottom) {
+                aboutCard.classList.add('reveal');
+            }
+        });
+    </script>
+</body>
+</html>
